@@ -1,0 +1,116 @@
+{
+  "personalInfo": {
+    "name": "Abel Getachew",
+    "title": "Web Developer",
+    "cv": "CV/Abel-CV.pdf"
+  },
+  "about": {
+    "title": "About Me",
+    "description": [
+      "Hello , I am Abel an aspiring web developer, well to be specific a frontend developer. But in these recent times i have been learning backend development and I'm enjoying it. My journey into tech started when i joined Addis Ababa University and get into the field of computer science. Before that i have got some interest in programming and problem solving which started when our IT teacher in school told us about those programming lanuages and how we can make cool stuff with them.Now i am learning and expermenting with those programming lanuages so that i can create those cool stuffs and also be better developer.",
+      "So as I said before currently I am pursuing a Computer Science degree and i am in my third year of study.while pursuing my degree besides the things we learn in the university which are mostly theoretical, i tried to focus on practical skills that are needed in the real world. That is why i started learning web development by myself starting with frontend and now i am learning backend development.And now i am looking for an opportunity to work in a team of developers to improve my skills and to be a better developer."
+    ]
+  },
+  "skills": {
+    "title": "Skills",
+    "frontend": [
+      {
+        "name": "React",
+        "icon": "images/React.svg"
+      },
+      {
+        "name": "JavaScript",
+        "icon": "images/JavaScript.svg"
+      },
+      {
+        "name": "Css",
+        "icon": "images/CSS3.svg"
+      },
+      {
+        "name": "Tailwind",
+        "icon": "images/Tailwind CSS.svg"
+      },
+      {
+        "name": "HTML",
+        "icon": "images/HTML5.svg"
+      }
+    ],
+    "backend": [
+      {
+        "name": "NodeJs",
+        "icon": "images/Node.js.svg"
+      },
+      {
+        "name": "Express Js",
+        "icon": "images/Express.svg"
+      },
+      {
+        "name": "MongoDB",
+        "icon": "images/MongoDB.svg"
+      }
+    ]
+  },
+  "projects": [
+    {
+      "title": "ReadNest",
+      "description": "ReadNest is a full-stack team project that provide users a way to find and bookmark their favorite books. it gives recommendations list of books based on the genre they choose.",
+      "image": "images/readNest-design.jpg",
+      "techStack": ["HTML", "CSS", "JavaScript", "Node.js", "Express", "MongoDB"],
+      "links": {
+        "github": "https://github.com/Abels-dev/ReadNest",
+        "live": "https://read-nest-delta.vercel.app/signup.html"
+      }
+    },
+    {
+      "title": "Quzzical - Quiz App",
+      "description": "Quzzical is a frontend project that provides different categories of questions as a form of quiz to the user.",
+      "image": "images/quzzical.png",
+      "techStack": ["React", "CSS"],
+      "links": {
+        "github": "https://github.com/Abels-dev/Quzzical",
+        "live": "https://quzzical-phi.vercel.app/"
+      }
+    },
+    {
+      "title": "To-do App",
+      "description": "This is a To-do App Project that provides the basic functionalities of to-do app and in addition it also provides a dark/light mode feature to maximize user experience.",
+      "image": "images/to-do.jpg",
+      "techStack": ["HTML", "CSS", "JavaScript"],
+      "links": {
+        "github": "https://github.com/Abels-dev/to-do-app",
+        "live": "https://to-do-app-five-green.vercel.app/"
+      }
+    },
+    {
+      "title": "Shortly - URL Shortening",
+      "description": "Shortly is a frontend project that allows users to shorten their URLs.",
+      "image": "images/url-shortening.jpg",
+      "techStack": ["HTML", "CSS", "JavaScript"],
+      "links": {
+        "github": "https://github.com/Abels-dev/url-shortening-api",
+        "live": "https://shortly-mu-ashen.vercel.app/"
+      }
+    },
+    {
+      "title": "Rock Paper Scissors Game",
+      "description": "This project try to simulate the rock paper scissors game but in a extended version.In this version of the game instead of the old known three options the game will have five options. what are the two extra options you may ask? well, I leave the answer for you to find out by playing the game.",
+      "image": "images/RPS.jpg",
+      "techStack": ["HTML", "CSS", "JavaScript"],
+      "links": {
+        "github": "https://github.com/Abels-dev/Rock-Paper-Scissor-Game-Extended-version",
+        "live": "https://rock-paper-scissor-game-extended-ve.vercel.app/"
+      }
+    }
+  ],
+  "contact": {
+    "title": "Contact Me",
+    "description": "I'm currently looking for new opportunities. If you have any questions or would like to work together, please feel free to contact me.",
+    "socials": {
+      "github": "https://github.com/Abels-dev",
+      "linkedin": "https://www.linkedin.com/in/abel-getachew-a53232366",
+      "email": "mailto:abelgetachew143@gmail.com",
+      "instagram": "https://www.instagram.com/abel_3242?igsh=dHB6MW5za2U1M3M0",
+      "telegram": "https://t.me/bellabest"
+    }
+  }
+}
