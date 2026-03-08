@@ -19,9 +19,15 @@ export function HeroSection({ name, title }: HeroSectionProps) {
         <h1>{name}</h1>
         <p className="hero-role">{title}</p>
         <p className="hero-tagline">I build modern web applications with clean architecture.</p>
-        <a href="#projects" className="primary-btn">
-          View Projects
-        </a>
+        <div className="hero-actions">
+          <a href="#projects" className="primary-btn">
+            View Projects
+          </a>
+
+          <a href="/CV/Abel-CV.pdf" className="primary-btn cv-btn" download>
+            Download CV
+          </a>
+        </div>
       </motion.div>
     </section>
   );

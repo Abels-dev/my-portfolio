@@ -23,6 +23,8 @@ export function SkillsSection({ title, frontend, backend }: SkillsSectionProps) 
         { name: "Git", icon: "" },
         { name: "Docker", icon: "" },
         { name: "Linux", icon: "" },
+        { name: "Postman", icon: "" },
+
       ],
     },
   ];

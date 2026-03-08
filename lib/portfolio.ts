@@ -39,6 +39,7 @@ export type PortfolioData = {
       email: string;
       instagram?: string;
       telegram?: string;
+      twitter?: string;
     };
   };
 };

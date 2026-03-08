@@ -166,6 +166,13 @@ a {
   border-bottom: 1px solid var(--border);
 }
 
+.hero,
+.section {
+  min-height: calc(100svh - 74px);
+  min-height: calc(100dvh - 74px);
+  scroll-margin-top: 86px;
+}
+
 .hero h1 {
   margin: 0;
   font-size: clamp(2rem, 4vw, 3.7rem);
@@ -199,10 +206,17 @@ a {
   color: var(--muted);
 }
 
+.hero-actions {
+  display: inline-flex;
+  gap: 0.85rem;
+  justify-content: center;
+  margin-top: 1.4rem;
+}
+
 .primary-btn {
   display: inline-flex;
-  margin-top: 1.4rem;
-  padding: 0.74rem 1.8rem;
+  align-items: center;
+  padding: 0.74rem 1.4rem;
   border-radius: 999px;
   border: 1px solid color-mix(in oklab, var(--accent) 52%, white 4%);
   color: #f7f9ff;
@@ -210,6 +224,12 @@ a {
   box-shadow: 0 12px 24px color-mix(in oklab, var(--accent) 28%, transparent);
 }
 
+.cv-btn {
+  background: linear-gradient(135deg, color-mix(in oklab, var(--accent) 20%, transparent), color-mix(in oklab, var(--accent-2) 20%, transparent));
+}
+.cv-btn:hover {
+  background: linear-gradient(135deg, color-mix(in oklab, var(--accent) 32%, transparent), color-mix(in oklab, var(--accent-2) 32%, transparent));
+}
 .section {
   padding: 3rem 0 0.8rem;
 }
@@ -242,8 +262,7 @@ a {
 
 .skill-card,
 .project-card,
-.timeline,
-.contact-links {
+.timeline {
   border: 1px solid var(--border);
   background: var(--card);
   box-shadow: var(--shadow);
@@ -290,6 +309,7 @@ a {
 
 .project-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  position: relative;
 }
 
 .project-card {
@@ -321,9 +341,25 @@ a {
   line-height: 1.56;
 }
 
-.project-stack {
-  margin-top: 0.74rem !important;
-  font-size: 0.86rem;
+.project-stack-list {
+  margin-top: 0.78rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.46rem;
+}
+
+.project-stack-pill {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid color-mix(in oklab, var(--accent) 30%, var(--border));
+  border-radius: 999px;
+  padding: 0.28rem 0.58rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: color-mix(in oklab, var(--text) 92%, white 8%);
+  background:
+    linear-gradient(135deg, color-mix(in oklab, var(--accent) 18%, transparent), color-mix(in oklab, var(--accent-2) 18%, transparent));
 }
 
 .project-links {
@@ -405,33 +441,33 @@ a {
 
 .contact-panel {
   margin: 0 auto;
-  max-width: 760px;
+  max-width: 860px;
   border: 1px solid var(--border);
-  background: var(--card);
+  background: color-mix(in oklab, var(--card) 90%, white 6%);
   box-shadow: var(--shadow);
-  border-radius: 1rem;
-  padding: 1rem;
+  border-radius: 1.05rem;
+  padding: 1.25rem;
   display: grid;
-  grid-template-columns: minmax(180px, 0.85fr) minmax(0, 1.4fr);
-  gap: 1rem;
+  grid-template-columns: minmax(200px, 0.9fr) minmax(0, 1.2fr);
+  gap: 1.05rem;
+  align-items: start;
 }
 
 .contact-left {
-  border: 1px solid var(--border);
-  border-radius: 0.85rem;
-  background: color-mix(in oklab, var(--surface) 74%, transparent);
-  padding: 0.75rem;
-  display: flex;
-  align-items: center;
+  border-right: 1px solid var(--border);
+  padding-right: 1rem;
+  min-height: 100%;
 }
 
 .contact-links {
-  display: flex;
-  width: 100%;
-  flex-direction: column;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  justify-content: flex-start;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.contact-divider {
+  height: 1px;
+  margin: 0.95rem 0;
+  background: var(--border);
 }
 
 .contact-chip {
@@ -440,8 +476,16 @@ a {
   gap: 0.4rem;
   border: 1px solid var(--border);
   border-radius: 0.65rem;
-  padding: 0.5rem 0.68rem;
-  background: color-mix(in oklab, var(--surface) 86%, transparent);
+  padding: 0.56rem 0.74rem;
+  justify-content: flex-start;
+  background: color-mix(in oklab, var(--surface) 88%, transparent);
+  transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+
+.contact-chip:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in oklab, var(--accent) 42%, var(--border));
+  background: color-mix(in oklab, var(--surface) 78%, transparent);
 }
 
 .contact-form {
@@ -451,10 +495,23 @@ a {
   background: transparent;
   box-shadow: none;
   border-radius: 0;
-  padding: 0.2rem;
+  padding: 0;
   display: grid;
   gap: 0.72rem;
   text-align: left;
+}
+
+.contact-form-title {
+  margin: 0 0 0.15rem;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: color-mix(in oklab, var(--text) 92%, transparent);
+}
+
+.contact-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.62rem;
 }
 
 .contact-form input,
@@ -529,28 +586,6 @@ a {
   color: #dd596f;
 }
 
-.toast {
-  position: fixed;
-  right: 1rem;
-  bottom: 1rem;
-  z-index: 100;
-  max-width: min(360px, calc(100vw - 2rem));
-  border-radius: 0.8rem;
-  border: 1px solid var(--border);
-  background: var(--card);
-  box-shadow: var(--shadow);
-  padding: 0.72rem 0.9rem;
-  font-size: 0.9rem;
-}
-
-.toast.success {
-  border-color: color-mix(in oklab, #39b56d 42%, var(--border));
-}
-
-.toast.error {
-  border-color: color-mix(in oklab, #dd596f 42%, var(--border));
-}
-
 .desktop-only {
   display: inline-flex;
 }
@@ -590,11 +625,18 @@ a {
 
   .contact-panel {
     grid-template-columns: 1fr;
+    padding: 1rem;
   }
 
-  .contact-links {
-    flex-direction: row;
-    justify-content: center;
+  .contact-left {
+    border-right: 0;
+    padding-right: 0;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.88rem;
+  }
+
+  .contact-form-row {
+    grid-template-columns: 1fr;
   }
 }
 

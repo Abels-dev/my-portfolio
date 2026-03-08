@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Github } from "lucide-react";
+import { ExternalLink, Github } from "lucide-react";
 import type { PortfolioData } from "@/lib/portfolio";
 import { sectionMotion } from "@/components/portfolio/constants";
 
@@ -41,10 +41,16 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
             <div className="project-body">
               <h3>{project.title}</h3>
               <p>{project.description}</p>
-              <p className="project-stack">{project.techStack.join(" · ")}</p>
+              <div className="project-stack-list" aria-label="Tech stack">
+                {project.techStack.map((stackItem) => (
+                  <span key={`${project.title}-${stackItem}`} className="project-stack-pill">
+                    {stackItem}
+                  </span>
+                ))}
+              </div>
               <div className="project-links">
                 <Link href={project.links.live} target="_blank" className="link-btn primary">
-                  Live Preview
+                  <ExternalLink size={14} /> Live Preview
                 </Link>
                 <Link href={project.links.github} target="_blank" className="link-btn">
                   <Github size={14} /> Code

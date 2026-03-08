@@ -1,18 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
-import { CheckCircle2, Github, Linkedin, Mail, Rocket, Send } from "lucide-react";
+import { motion } from "framer-motion";
+import { Github, Linkedin, Mail, Rocket, Send, X } from "lucide-react";
 import type { PortfolioData } from "@/lib/portfolio";
 import { sectionMotion } from "@/components/portfolio/constants";
 import { useContactForm } from "@/hooks/use-contact-form";
+import Image from "next/image";
 
 type ContactSectionProps = {
   contact: PortfolioData["contact"];
 };
 
 export function ContactSection({ contact }: ContactSectionProps) {
-  const { form, toast, formFeedback, isSubmitting, onFormChange, onFormSubmit } = useContactForm();
+  const { form, isSubmitting, onFormChange, onFormSubmit } = useContactForm();
 
   return (
     <>
@@ -33,43 +34,46 @@ export function ContactSection({ contact }: ContactSectionProps) {
                 <Mail size={16} /> Email
               </Link>
               <Link href={contact.socials.linkedin} target="_blank" className="contact-chip">
-                <Linkedin size={16} /> LinkedIn
+                <Image src="/images/317725_linkedin_social_icon.png" alt="LinkedIn" width={14}height={14} /> LinkedIn
               </Link>
               <Link href={contact.socials.github} target="_blank" className="contact-chip">
-                <Github size={16} /> GitHub
+                <Image src="/images/1221585_github_logo_media_social_icon.png" alt="GitHub" width={14}height={14} /> GitHub
               </Link>
               {contact.socials.telegram ? (
                 <Link href={contact.socials.telegram} target="_blank" className="contact-chip">
-                  <Send size={16} /> Telegram
+                  <Image src="/images/3787425_telegram_logo_messanger_social_social media_icon.png" alt="Telegram" width={14}height={14} /> Telegram
                 </Link>
               ) : null}
-              {contact.socials.instagram ? (
-                <Link href={contact.socials.instagram} target="_blank" className="contact-chip">
-                  <Rocket size={16} /> Instagram
+              {contact.socials.twitter ? (
+                <Link href={contact.socials.twitter} target="_blank" className="contact-chip">
+                  <Image src="/images/twitter.png" alt="Twitter" width={14}height={14} /> Twitter
                 </Link>
               ) : null}
             </div>
           </div>
 
           <form className="contact-form" onSubmit={onFormSubmit}>
-            <input
-              type="text"
-              name="name"
-              placeholder="Your name"
-              value={form.name}
-              onChange={onFormChange}
-              autoComplete="name"
-              required
-            />
-            <input
-              type="email"
-              name="email"
-              placeholder="Your email"
-              value={form.email}
-              onChange={onFormChange}
-              autoComplete="email"
-              required
-            />
+            <p className="contact-form-title">Send me a message</p>
+            <div className="contact-form-row">
+              <input
+                type="text"
+                name="name"
+                placeholder="Your name"
+                value={form.name}
+                onChange={onFormChange}
+                autoComplete="name"
+                required
+              />
+              <input
+                type="email"
+                name="email"
+                placeholder="Your email"
+                value={form.email}
+                onChange={onFormChange}
+                autoComplete="email"
+                required
+              />
+            </div>
             <input
               type="text"
               name="subject"
@@ -101,39 +105,9 @@ export function ContactSection({ contact }: ContactSectionProps) {
               {isSubmitting ? "Sending..." : "Send Message"}
             </button>
 
-            <AnimatePresence>
-              {formFeedback?.type === "success" ? (
-                <motion.div
-                  className="success-badge"
-                  initial={{ opacity: 0, y: 8, scale: 0.9 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 6 }}
-                >
-                  <CheckCircle2 size={16} /> Message delivered
-                </motion.div>
-              ) : null}
-            </AnimatePresence>
-
-            {formFeedback ? <p className={`form-feedback ${formFeedback.type}`}>{formFeedback.message}</p> : null}
           </form>
         </div>
       </motion.section>
-
-      <AnimatePresence>
-        {toast ? (
-          <motion.div
-            className={`toast ${toast.type}`}
-            initial={{ opacity: 0, y: 24, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 10, scale: 0.96 }}
-            transition={{ duration: 0.2 }}
-            role="status"
-            aria-live="polite"
-          >
-            {toast.message}
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
     </>
   );
 }
