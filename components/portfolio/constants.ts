@@ -13,7 +13,7 @@ export const navItems: NavItem[] = [
 
 export const journey = [
   { year: "2025 - Present", text: "Full-Stack Developer at Nexus Technology" },
-  { year: "2025", text: "Full-Stack Developer Intern at Nexus Technology" },
+  { year: "2025", text: "Intern at Nexus Technology" },
   { year: "2024", text: "Started learning Web Development" },
   { year: "2023", text: "Joined Computer Science Department at Addis Ababa University" },
 ];
