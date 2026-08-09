@@ -7,10 +7,10 @@
   "about": {
     "title": "About Me",
     "description": [
-      "Hello, I’m Abel, an aspiring web developer mainly focused on frontend development. Recently, I’ve also started learning backend development, and I’m really enjoying exploring how things work behind the scenes.",
-      "My journey into tech began when I joined Addis Ababa University as a Computer Science student. Even before that, I had developed an interest in programming and problem solving. I remember our IT teacher telling us about different programming languages and how we could use them to build cool things. That idea really stayed with me and sparked my curiosity about creating software.",
-      "Currently, I’m in my fourth year pursuing a degree in Computer Science. While studying, I realized that many university courses focus more on theory, so I made an effort to build practical skills that are useful in the real world.",
-      "That’s why I started learning web development on my own, beginning with frontend development and now expanding into backend development. At the moment, I’m looking for opportunities to work with a team of developers where I can continue learning, improve my skills, and grow as a developer."
+      "I'm Abel, a full-stack developer based in Addis Ababa. I studied Computer Science at Addis Ababa University, but honestly, most of what I actually use day-to-day I taught myself. University gave me the theory, but building real things is what made it click.",
+      "I got into programming young, just messing around and trying to figure out how stuff worked. That curiosity never really went away. I started out focused on frontend, but the more I built, the more I wanted to understand what was happening underneath: the databases, the APIs, the whole system. So I pushed into full-stack.",
+      "Some of what I've built: a charity management platform with React and Node, complete with role-based access and Chapa payments baked in, plus a Flutter app to go with it. Also a book-tracking app for people who want to keep tabs on what they're reading and what they want to read next.",
+      "Right now I'm building and maintaining production apps and genuinely enjoy digging into how complex systems fit together. I'm looking for a team where I can keep learning, ship things that matter, and grow alongside people who care about the craft."
     ]
   },
   "skills": {
