@@ -40,7 +40,7 @@ export const journey: JourneyItem[] = [
     text: "Engineered full-stack applications with Next.js, NestJS, React, Node.js, and PostgreSQL, focusing on offline-first architectures and clean system design."
   },
   {
-    year: "2023 - Present",
+    year: "2023 - 2026",
     title: "Computer Science — Addis Ababa University",
     text: "Studying computer science foundations, algorithms, database systems, and software engineering principles."
   },
