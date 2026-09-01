@@ -78,6 +78,20 @@
         "name": "MongoDB",
         "icon": "images/MongoDB.svg"
       }
+    ],
+    "tools": [
+      {
+        "name": "Git",
+        "icon": "images/git.png"
+      },
+      {
+        "name": "Docker",
+        "icon": "images/icons8-docker-48.png"
+      },
+      {
+        "name": "Postman",
+        "icon": "images/postman-icon.png"
+      }
     ]
   },
   "projects": [

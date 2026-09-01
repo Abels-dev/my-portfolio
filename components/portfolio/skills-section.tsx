@@ -10,22 +10,17 @@ type SkillsSectionProps = {
   title: string;
   frontend: PortfolioData["skills"]["frontend"];
   backend: PortfolioData["skills"]["backend"];
+  tools?: PortfolioData["skills"]["tools"];
 };
 
-export function SkillsSection({ title, frontend, backend }: SkillsSectionProps) {
+export function SkillsSection({ title, frontend, backend, tools = [] }: SkillsSectionProps) {
   const groupedSkills = [
     { title: "Frontend", icon: <Code2 size={18} />, items: frontend },
     { title: "Backend", icon: <Layers size={18} />, items: backend },
     {
-      title: "Tools",
+      title: "Tools & Workflow",
       icon: <BriefcaseBusiness size={18} />,
-      items: [
-        { name: "Git", icon: "" },
-        { name: "Docker", icon: "" },
-        { name: "Linux", icon: "" },
-        { name: "Postman", icon: "" },
-
-      ],
+      items: tools,
     },
   ];
 

@@ -28,6 +28,7 @@ export type PortfolioData = {
     title: string;
     frontend: SkillItem[];
     backend: SkillItem[];
+    tools?: SkillItem[];
   };
   projects: ProjectItem[];
   contact: {

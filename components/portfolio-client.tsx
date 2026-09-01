@@ -65,6 +65,7 @@ export function PortfolioClient({ data }: PortfolioClientProps) {
           title={data.skills.title}
           frontend={data.skills.frontend}
           backend={data.skills.backend}
+          tools={data.skills.tools}
         />
         <ProjectsSection projects={data.projects} />
         <JourneySection />

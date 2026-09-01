@@ -2,11 +2,10 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Github, Linkedin, Mail, Rocket, Send, X } from "lucide-react";
+import { Github, Linkedin, Mail, SendHorizontal } from "lucide-react";
 import type { PortfolioData } from "@/lib/portfolio";
 import { sectionMotion } from "@/components/portfolio/constants";
 import { useContactForm } from "@/hooks/use-contact-form";
-import Image from "next/image";
 
 type ContactSectionProps = {
   contact: PortfolioData["contact"];
@@ -34,19 +33,22 @@ export function ContactSection({ contact }: ContactSectionProps) {
                 <Mail size={16} /> Email
               </Link>
               <Link href={contact.socials.linkedin} target="_blank" className="contact-chip">
-                <Image src="/images/317725_linkedin_social_icon.png" alt="LinkedIn" width={14}height={14} /> LinkedIn
+                <Linkedin size={16} /> LinkedIn
               </Link>
               <Link href={contact.socials.github} target="_blank" className="contact-chip">
-                <Image src="/images/1221585_github_logo_media_social_icon.png" alt="GitHub" width={14}height={14} /> GitHub
+                <Github size={16} /> GitHub
               </Link>
               {contact.socials.telegram ? (
                 <Link href={contact.socials.telegram} target="_blank" className="contact-chip">
-                  <Image src="/images/3787425_telegram_logo_messanger_social_social media_icon.png" alt="Telegram" width={14}height={14} /> Telegram
+                  <SendHorizontal size={16} /> Telegram
                 </Link>
               ) : null}
               {contact.socials.twitter ? (
                 <Link href={contact.socials.twitter} target="_blank" className="contact-chip">
-                  <Image src="/images/twitter.png" alt="Twitter" width={14}height={14} /> Twitter
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                  </svg>
+                  Twitter / X
                 </Link>
               ) : null}
             </div>
