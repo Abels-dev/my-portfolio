@@ -8,9 +8,9 @@ export type ProjectItem = {
   description: string;
   image: string;
   techStack: string[];
-  links: {
-    github: string;
-    live: string;
+  links?: {
+    github?: string;
+    live?: string;
   };
 };
 

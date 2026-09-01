@@ -9,7 +9,7 @@
     "description": [
       "I'm Abel, a full-stack developer based in Addis Ababa. I studied Computer Science at Addis Ababa University, but honestly, most of what I actually use day-to-day I taught myself. University gave me the theory, but building real things is what made it click.",
       "I got into programming young, just messing around and trying to figure out how stuff worked. That curiosity never really went away. I started out focused on frontend, but the more I built, the more I wanted to understand what was happening underneath: the databases, the APIs, the whole system. So I pushed into full-stack.",
-      "Some of what I've built: a charity management platform with React and Node, complete with role-based access and Chapa payments baked in, plus a Flutter app to go with it. Also a book-tracking app for people who want to keep tabs on what they're reading and what they want to read next.",
+      "Some of what I've built: GymTrack (an offline-first fitness tracker with Next.js, NestJS, and PostgreSQL) and a full-stack charity management platform with role-based access and Chapa payments. In production, I build AI workflow automation tools, browser extensions, and modular enterprise SaaS features.",
       "Right now I'm building and maintaining production apps and genuinely enjoy digging into how complex systems fit together. I'm looking for a team where I can keep learning, ship things that matter, and grow alongside people who care about the craft."
     ]
   },
@@ -17,35 +17,43 @@
     "title": "Skills",
     "frontend": [
       {
-        "name": "React",
-        "icon": "images/React.svg"
+        "name": "TypeScript",
+        "icon": "images/icons8-typescript-48.png"
       },
       {
         "name": "JavaScript",
         "icon": "images/JavaScript.svg"
       },
       {
-        "name": "Css",
-        "icon": "images/CSS3.svg"
-      },
-      {
-        "name": "Tailwind",
-        "icon": "images/Tailwind CSS.svg"
-      },
-      {
-        "name": "HTML",
-        "icon": "images/HTML5.svg"
+        "name": "React",
+        "icon": "images/React.svg"
       },
       {
         "name": "NextJs",
         "icon": "images/nextjs.png"
       },
       {
+        "name": "Tailwind",
+        "icon": "images/Tailwind CSS.svg"
+      },
+      {
         "name": "VueJs",
         "icon": "images/vuejs.png"
+      },
+      {
+        "name": "HTML",
+        "icon": "images/HTML5.svg"
+      },
+      {
+        "name": "Css",
+        "icon": "images/CSS3.svg"
       }
     ],
     "backend": [
+      {
+        "name": "NestJS",
+        "icon": "images/icons8-nestjs-48.png"
+      },
       {
         "name": "NodeJs",
         "icon": "images/Node.js.svg"
@@ -55,12 +63,58 @@
         "icon": "images/Express.svg"
       },
       {
+        "name": "PostgreSQL",
+        "icon": "images/icons8-postgresql-24.png"
+      },
+      {
+        "name": "MySQL",
+        "icon": "images/icons8-mysql-48.png"
+      },
+      {
+        "name": "Prisma",
+        "icon": "images/icons8-prisma-orm-48.png"
+      },
+      {
         "name": "MongoDB",
         "icon": "images/MongoDB.svg"
       }
     ]
   },
   "projects": [
+    {
+      "title": "GymTrack",
+      "description": "A full-stack offline-first workout logger and fitness tracker with real-time rest timers, routine builders, and analytics to track strength and volume progression. Built with PWA support for mobile use.",
+      "image": "images/gym-track.png",
+      "techStack": [
+        "TypeScript",
+        "Next.js",
+        "Tailwind CSS",
+        "NestJS",
+        "PostgreSQL",
+        "Prisma ORM"
+      ],
+      "links": {
+        "github": "https://github.com/Abels-dev/gym-track",
+        "live": "https://gym-track-mu.vercel.app/"
+      }
+    },
+    {
+      "title": "Charity Management Platform",
+      "description": "A full-stack web application designed for organizing charity campaigns and managing donations. Developed as a collaborative final year campus project featuring role-based access control (RBAC), campaign management workflows, and integrated Chapa payment processing.",
+      "image": "images/charity.png",
+      "techStack": [
+        "React",
+        "Tailwind CSS",
+        "Node.js",
+        "Express",
+        "MySQL",
+        "Prisma"
+      ],
+      "links": {
+        "github": "https://github.com/DagiH22/charity-management-system",
+        "live": "https://charity-management-system-nu.vercel.app/"
+      }
+    },
     {
       "title": "ReadNest",
       "description": "ReadNest is a full-stack team project that provide users a way to find and bookmark their favorite books. it gives recommendations list of books based on the genre they choose.",
@@ -76,61 +130,6 @@
       "links": {
         "github": "https://github.com/Abels-dev/ReadNest",
         "live": "https://read-nest-delta.vercel.app/signup.html"
-      }
-    },
-    {
-      "title": "Quzzical - Quiz App",
-      "description": "Quzzical is a frontend project that provides different categories of questions as a form of quiz to the user.",
-      "image": "images/quzzical.png",
-      "techStack": [
-        "React",
-        "CSS"
-      ],
-      "links": {
-        "github": "https://github.com/Abels-dev/Quzzical",
-        "live": "https://quzzical-phi.vercel.app/"
-      }
-    },
-    {
-      "title": "To-do App",
-      "description": "This is a To-do App Project that provides the basic functionalities of to-do app and in addition it also provides a dark/light mode feature to maximize user experience.",
-      "image": "images/to-do.jpg",
-      "techStack": [
-        "HTML",
-        "CSS",
-        "JavaScript"
-      ],
-      "links": {
-        "github": "https://github.com/Abels-dev/to-do-app",
-        "live": "https://to-do-app-five-green.vercel.app/"
-      }
-    },
-    {
-      "title": "Shortly - URL Shortening",
-      "description": "Shortly is a frontend project that allows users to shorten their URLs.",
-      "image": "images/url-shortening.jpg",
-      "techStack": [
-        "HTML",
-        "CSS",
-        "JavaScript"
-      ],
-      "links": {
-        "github": "https://github.com/Abels-dev/url-shortening-api",
-        "live": "https://shortly-mu-ashen.vercel.app/"
-      }
-    },
-    {
-      "title": "Rock Paper Scissors Game",
-      "description": "This project try to simulate the rock paper scissors game but in a extended version.In this version of the game instead of the old known three options the game will have five options. what are the two extra options you may ask? well, I leave the answer for you to find out by playing the game.",
-      "image": "images/RPS.jpg",
-      "techStack": [
-        "HTML",
-        "CSS",
-        "JavaScript"
-      ],
-      "links": {
-        "github": "https://github.com/Abels-dev/Rock-Paper-Scissor-Game-Extended-version",
-        "live": "https://rock-paper-scissor-game-extended-ve.vercel.app/"
       }
     }
   ],

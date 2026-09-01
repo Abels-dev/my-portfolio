@@ -49,12 +49,19 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
                 ))}
               </div>
               <div className="project-links">
-                <Link href={project.links.live} target="_blank" className="link-btn primary">
-                  <ExternalLink size={14} /> Live Preview
-                </Link>
-                <Link href={project.links.github} target="_blank" className="link-btn">
-                  <Github size={14} /> Code
-                </Link>
+                {project.links?.live && project.links.live.trim() !== "" && (
+                  <Link href={project.links.live} target="_blank" className="link-btn primary">
+                    <ExternalLink size={14} /> Live Preview
+                  </Link>
+                )}
+                {project.links?.github && project.links.github.trim() !== "" && (
+                  <Link href={project.links.github} target="_blank" className="link-btn">
+                    <Github size={14} /> Code
+                  </Link>
+                )}
+                {(!project.links || (!project.links.live && !project.links.github)) && (
+                  <span className="text-xs text-muted-foreground italic">Private / Proprietary Codebase</span>
+                )}
               </div>
             </div>
           </motion.article>
