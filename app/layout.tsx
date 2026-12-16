@@ -3,6 +3,8 @@ import { Outfit, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { ToasterProvider } from "@/components/toaster-provider";
+import { getSiteUrl } from "@/lib/site";
+import type { PortfolioData } from "@/lib/portfolio";
 import fs from "node:fs/promises";
 import path from "node:path";
 
@@ -16,43 +18,65 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-// Read basic site data from public/portfolio.json to populate metadata and JSON-LD
-async function readSiteData() {
+async function readSiteData(): Promise<PortfolioData | null> {
   try {
     const p = path.join(process.cwd(), "public", "portfolio.json");
     const raw = await fs.readFile(p, "utf-8");
-    return JSON.parse(raw);
+    return JSON.parse(raw) as PortfolioData;
   } catch {
     return null;
   }
 }
 
-function getSiteUrl() {
-  if (process.env.SITE_URL) return process.env.SITE_URL;
-  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
-    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
-  }
-  if (process.env.VERCEL_URL) {
-    return `https://${process.env.VERCEL_URL}`;
-  }
-  return "http://localhost:3000";
-}
-
 export async function generateMetadata(): Promise<Metadata> {
   const data = await readSiteData();
-  const title = data?.personalInfo?.name ? `${data.personalInfo.name} | Portfolio` : "Abel Getachew | Portfolio";
-  const description = data?.about?.description?.[0] ?? "Portfolio website for Abel Getachew";
+  const name = data?.personalInfo?.name ?? "Abel Getachew";
+  const role = data?.personalInfo?.title ?? "Full-Stack Developer";
+  const title = `${name} — ${role}`;
+  const description =
+    "Full-stack developer in Addis Ababa building Next.js, NestJS, PostgreSQL, offline-first PWAs, and AI workflow automation systems.";
   const siteUrl = getSiteUrl();
   const ogImage = `${siteUrl}/og.png`;
 
   return {
     metadataBase: new URL(siteUrl),
-    title,
+    title: {
+      default: title,
+      template: `%s | ${name}`,
+    },
     description,
+    keywords: [
+      name,
+      "Full-Stack Developer",
+      "Software Engineer",
+      "Addis Ababa",
+      "Next.js",
+      "NestJS",
+      "TypeScript",
+      "PostgreSQL",
+      "AI Workflow Automation",
+      "Manifest V3",
+    ],
+    authors: [{ name, url: siteUrl }],
+    creator: name,
+    alternates: {
+      canonical: "/",
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      },
+    },
     openGraph: {
       title,
       description,
-      siteName: data?.personalInfo?.name ?? "Portfolio",
+      siteName: name,
+      locale: "en_US",
       type: "website",
       url: siteUrl,
       images: [
@@ -60,7 +84,7 @@ export async function generateMetadata(): Promise<Metadata> {
           url: ogImage,
           width: 1200,
           height: 630,
-          alt: `${data?.personalInfo?.name ?? "Portfolio"} — Preview`,
+          alt: `${name} — ${role}`,
         },
       ],
     },
@@ -79,15 +103,46 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const data = await readSiteData();
+  const siteUrl = getSiteUrl();
+
+  const rawEmail = data?.contact?.socials?.email?.replace(/^mailto:/i, "");
+  const profileUrls = Object.values(data?.contact?.socials ?? {}).filter(
+    (value): value is string => typeof value === "string" && value.startsWith("https://"),
+  );
+  const skillNames = [
+    ...(data?.skills?.frontend ?? []).map((s) => s.name),
+    ...(data?.skills?.backend ?? []).map((s) => s.name),
+    ...(data?.skills?.tools ?? []).map((s) => s.name),
+    "AI Workflow Automation",
+    "Manifest V3 Extensions",
+  ];
+
   const person = data
     ? {
         "@context": "https://schema.org",
         "@type": "Person",
-        name: data.personalInfo?.name ?? "",
-        url: getSiteUrl(),
-        jobTitle: data.personalInfo?.title ?? "",
-        description: data.about?.description?.[0] ?? "",
-        sameAs: Object.values(data.contact?.socials ?? {}).filter(Boolean),
+        name: data.personalInfo.name,
+        url: siteUrl,
+        image: `${siteUrl}/images/profile.png`,
+        jobTitle: data.personalInfo.title,
+        description:
+          "Full-stack developer in Addis Ababa building Next.js, NestJS, PostgreSQL, offline-first PWAs, and AI workflow automation systems.",
+        ...(rawEmail ? { email: rawEmail } : {}),
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Addis Ababa",
+          addressCountry: "ET",
+        },
+        worksFor: {
+          "@type": "Organization",
+          name: "Nexus Technology",
+        },
+        alumniOf: {
+          "@type": "CollegeOrUniversity",
+          name: "Addis Ababa University",
+        },
+        knowsAbout: Array.from(new Set(skillNames)),
+        sameAs: profileUrls,
       }
     : null;
 
