@@ -27,14 +27,26 @@ async function readSiteData() {
   }
 }
 
+function getSiteUrl() {
+  if (process.env.SITE_URL) return process.env.SITE_URL;
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
+  }
+  if (process.env.VERCEL_URL) {
+    return `https://${process.env.VERCEL_URL}`;
+  }
+  return "http://localhost:3000";
+}
+
 export async function generateMetadata(): Promise<Metadata> {
   const data = await readSiteData();
   const title = data?.personalInfo?.name ? `${data.personalInfo.name} | Portfolio` : "Abel Getachew | Portfolio";
   const description = data?.about?.description?.[0] ?? "Portfolio website for Abel Getachew";
-  const siteUrl = process.env.SITE_URL ?? "https://example.com";
+  const siteUrl = getSiteUrl();
   const ogImage = `${siteUrl}/og.png`;
 
   return {
+    metadataBase: new URL(siteUrl),
     title,
     description,
     openGraph: {
@@ -72,7 +84,7 @@ export default async function RootLayout({
         "@context": "https://schema.org",
         "@type": "Person",
         name: data.personalInfo?.name ?? "",
-        url: process.env.SITE_URL ?? "https://example.com",
+        url: getSiteUrl(),
         jobTitle: data.personalInfo?.title ?? "",
         description: data.about?.description?.[0] ?? "",
         sameAs: Object.values(data.contact?.socials ?? {}).filter(Boolean),

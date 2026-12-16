@@ -1,7 +1,7 @@
 {
   "personalInfo": {
     "name": "Abel Getachew",
-    "title": "Web Developer",
+    "title": "Full-Stack Developer",
     "cv": "CV/Abel-CV.pdf"
   },
   "about": {
@@ -131,7 +131,7 @@
     },
     {
       "title": "ReadNest",
-      "description": "ReadNest is a full-stack team project that provide users a way to find and bookmark their favorite books. it gives recommendations list of books based on the genre they choose.",
+      "description": "ReadNest is a full-stack team project that provides users a way to find and bookmark their favorite books. It gives recommended lists of books based on the genre they choose.",
       "image": "images/readNest-design.jpg",
       "techStack": [
         "HTML",
